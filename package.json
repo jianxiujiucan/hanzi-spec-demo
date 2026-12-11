@@ -10,6 +10,7 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "devDependencies": {
+    "@rollup/plugin-dynamic-import-vars": "^2.2.0",
     "@vitejs/plugin-vue": "^6.1.1",
     "sass": "^1.109.0",
     "typescript": "^6.0.3",
