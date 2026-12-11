@@ -24,6 +24,14 @@ npm run build
 npm run preview
 ```
 
+## 自动部署
+
+推送到 `master` 分支后，GitHub Actions 会自动执行类型检查、生产构建，并将 `dist` 发布到：
+
+<https://jianxiujiucan.cn/hanzi-spec-demo/>
+
+也可以在 GitHub 仓库的 **Actions → Build and deploy → Run workflow** 中手动触发部署。
+
 单独执行 TypeScript 类型检查：
 
 ```bash
