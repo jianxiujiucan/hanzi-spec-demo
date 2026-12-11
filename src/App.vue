@@ -227,7 +227,7 @@ onBeforeUnmount(() => {
 <template>
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="brand" href="/" aria-label="字习首页">
+    <a class="brand" href="/hanzi-spec-demo/" aria-label="字习首页">
         <span class="brand-mark">字</span>
         <span class="brand-name">字习<span class="brand-dot">.</span></span>
         <span class="brand-divider"></span>
