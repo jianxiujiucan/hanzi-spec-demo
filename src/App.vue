@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import HeroDecorations from "./components/HeroDecorations.vue";
 import {
   createCharacterAnimation,
   getCharInfo,
@@ -253,8 +254,10 @@ onBeforeUnmount(() => {
 
   <main>
     <section class="hero" aria-labelledby="page-title">
-      <div class="eyebrow"><span></span> 横竖撇捺间，复述华夏灿烂文明</div>
-      <h1 id="page-title">一笔一画，<em>皆有故事。</em></h1>
+      <div class="eyebrow">点横竖撇捺勾，书尽华夏千秋</div>
+      <h1 id="page-title">一笔一画，<em>落墨生花。</em></h1>
+      <HeroDecorations />
+
       <p>查询拼音、笔画与部首，跟随笔顺动画，感受汉字的结构之美。</p>
     </section>
 
@@ -309,8 +312,8 @@ onBeforeUnmount(() => {
       <article class="character-card">
         <div class="card-heading">
           <div>
-            <span class="section-number">01</span>
-            <h2>认识这个字</h2>
+            <span class="section-number"><span>01</span></span>
+            <h2>识墨知微</h2>
           </div>
           <span class="subtle-label">CHARACTER</span>
         </div>
@@ -337,7 +340,7 @@ onBeforeUnmount(() => {
                 "一笔一画，发现这个汉字的独特结构。"
               }}
             </p>
-            <button
+            <!-- <button
               class="speak-button"
               type="button"
               aria-label="朗读当前汉字"
@@ -349,7 +352,7 @@ onBeforeUnmount(() => {
                 />
               </svg>
               听读音
-            </button>
+            </button> -->
           </div>
         </div>
         <dl class="character-facts">
@@ -377,8 +380,8 @@ onBeforeUnmount(() => {
       <article class="stroke-card">
         <div class="card-heading">
           <div>
-            <span class="section-number">02</span>
-            <h2>跟着笔顺写</h2>
+            <span class="section-number"><span>02</span></span>
+            <h2>循序临墨</h2>
           </div>
           <span class="subtle-label">STROKE ORDER</span>
         </div>

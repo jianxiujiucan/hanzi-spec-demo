@@ -154,6 +154,11 @@ main {
 .hero {
   text-align: center;
   padding: 66px 0 39px;
+  h1 {
+    text-indent: -999em;
+    overflow: hidden;
+    display: none;
+  }
 }
 .eyebrow {
   display: flex;
@@ -365,6 +370,24 @@ main {
   font-family: Georgia, serif;
   font-size: 12px;
   color: var(--orange);
+
+  display: block;
+  height: 30px;
+  width: 30px;
+  background-color: var(--orange);
+  content: "";
+  border-radius: 6px;
+  transform: rotate(45deg);
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    transform: rotate(-45deg);
+    color: var(--link-light);
+    font-size: 16px;
+  }
 }
 .subtle-label {
   font-size: 9px;
@@ -678,7 +701,7 @@ main {
   margin: 58px 0 48px;
   padding: 40px 46px;
   border-radius: 14px;
-  background: #263c35;
+  background: var(--main-dark);
   color: #fff;
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -738,7 +761,7 @@ main {
   min-width: 0;
   border: 1px solid #4b5d54;
   border-radius: 9px;
-  background: #1d302a;
+  background: #1d2630;
   overflow: hidden;
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
@@ -747,7 +770,7 @@ main {
   display: flex;
   align-items: center;
   padding: 0 16px;
-  background: #22372f;
+  background: #222c37;
   border-bottom: 1px solid #3a4b43;
 }
 .window-dots {
@@ -799,19 +822,19 @@ main {
   color: #d8a5c0;
 }
 .code-green {
-  color: #b4c99b;
+  color: var(--link-light);
 }
 .code-blue {
   color: #91bed0;
 }
 .code-comment {
-  color: #70897b;
+  color: #898970;
 }
 .code-footer {
   display: flex;
   justify-content: space-between;
   padding: 12px 19px;
-  background: #22372f;
+  background: #222c37;
   font-size: 9px;
   color: #8da095;
 }
