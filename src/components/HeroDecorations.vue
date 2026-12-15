@@ -44,9 +44,9 @@
 
 @media (max-width: 560px) {
   .svg {
-    --svg-height: 31px;
-
-    gap: 16px;
+    --svg-height: 46px;
+    gap: 10px;
+    margin: 10px 0;
   }
 }
 </style>
