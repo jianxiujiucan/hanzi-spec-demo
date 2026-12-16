@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import HeroDecorations from "./components/HeroDecorations.vue";
 import {
   createCharacterAnimation,
@@ -11,13 +11,6 @@ import {
 type DrawingMode = "animation" | "step";
 
 const quickWords = ["永", "爱", "春", "学", "龙"];
-const notes: Record<string, string> = {
-  永: "水长久流，也作“永久”之意。",
-  爱: "用心感受，对人或事物怀有深切感情。",
-  春: "四季之首，草木生长，万象更新。",
-  学: "获取知识，也指学问与求知的场所。",
-  龙: "中华文化中的祥瑞，象征力量与生机。",
-};
 const exampleCode = `import { getCharInfo } from 'hanzi-spec';
 
 // 查询拼音、笔画、笔顺与部首
@@ -29,6 +22,12 @@ info.radical;     // '丶'`;
 const inputValue = ref("永");
 const currentCharacter = ref("永");
 const characterInfo = ref<CharInfo | null>(null);
+const currentCharacterWords = computed(
+  () =>
+    characterInfo.value?.words
+      .filter((word) => Array.from(word).length === 2)
+      .slice(0, 4) ?? []
+);
 const activeStrokeIndex = ref(-1);
 const errorMessage = ref("");
 const copyLabel = ref("复制");
@@ -333,13 +332,19 @@ onBeforeUnmount(() => {
             <div class="pinyin">
               {{ characterInfo.pinyin[0] || "—" }}
             </div>
-            <p class="character-note">
-              {{
-                characterInfo.explanation ||
-                notes[currentCharacter] ||
-                "一笔一画，发现这个汉字的独特结构。"
-              }}
-            </p>
+            <p class="summary-caption">组词：</p>
+            <div class="character-note">
+              <span
+                v-for="word in currentCharacterWords"
+                :key="word"
+                class="character-word"
+              >
+                {{ word }}
+              </span>
+              <span v-if="currentCharacterWords.length === 0">
+                暂无相关组词
+              </span>
+            </div>
             <!-- <button
               class="speak-button"
               type="button"
@@ -418,7 +423,7 @@ onBeforeUnmount(() => {
             </div>
             <ol class="stroke-list" aria-label="汉字笔顺序号">
               <li
-                v-for="(_, index) in characterInfo.strokes"
+                v-for="(stroke, index) in characterInfo.strokes"
                 :key="index"
                 :class="{ active: activeStrokeIndex === index }"
                 :aria-current="activeStrokeIndex === index ? 'step' : undefined"
@@ -427,6 +432,15 @@ onBeforeUnmount(() => {
                   String(index + 1).padStart(2, "0")
                 }}</span>
                 <span>第 {{ index + 1 }} 画</span>
+                <svg
+                  class="stroke-preview"
+                  viewBox="0 0 1024 1024"
+                  aria-hidden="true"
+                >
+                  <g transform="scale(1, -1) translate(0, -900)">
+                    <path :d="stroke" />
+                  </g>
+                </svg>
               </li>
             </ol>
             <p class="stroke-tip">

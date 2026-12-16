@@ -293,7 +293,7 @@ main {
   gap: 13px;
   padding: 14px 3px 0;
   color: #969a93;
-  font-size: 11px;
+  font-size: 12px;
 }
 .quick-words {
   display: flex;
@@ -504,7 +504,7 @@ main {
   min-width: 0;
 }
 .summary-caption {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 2px;
   color: #a09e91;
 }
@@ -516,12 +516,24 @@ main {
   margin: 9px 0 13px;
 }
 .character-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 7px;
   min-height: 43px;
   font-family: "Noto Serif SC", serif;
   color: #7d817a;
   font-size: 12px;
   line-height: 1.9;
   margin: 0 0 18px;
+}
+.character-word {
+  padding: 1px 9px;
+  border: 1px solid #e3ded2;
+  border-radius: 4px;
+  background: #f3f0e8;
+  color: #62685f;
+  line-height: 1.7;
 }
 .speak-button {
   display: flex;
@@ -530,7 +542,7 @@ main {
   padding: 0;
   border: 0;
   background: none;
-  font-size: 11px;
+  font-size: 12px;
   color: #68766e;
 }
 .speak-button svg {
@@ -568,7 +580,7 @@ main {
 }
 .character-facts dd small {
   color: #8b918a;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
 }
 #fact-pinyin {
@@ -635,7 +647,7 @@ main {
   border-radius: 6px;
   background: #fff;
   color: #6f7972;
-  font-size: 11px;
+  font-size: 12px;
   transition: 0.2s;
 }
 .control-button svg {
@@ -1100,7 +1112,7 @@ main {
     font-size: 28px;
   }
   .character-note {
-    font-size: 11px;
+    font-size: 12px;
   }
   .character-facts dd {
     font-size: 17px;
